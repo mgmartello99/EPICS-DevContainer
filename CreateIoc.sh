@@ -13,5 +13,9 @@ epicsmng configureioc myconf.conf
 make distclean
 make
 
-cd iocBoot/devioc
+cd iocBoot
+mkdir autosave && cd autosave
+mkdir saved
+
+cd ../devioc
 chmod u+x st.cmd
