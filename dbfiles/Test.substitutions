@@ -1,0 +1,8 @@
+file ../../db/database_FC.db {
+    pattern {PREFIX                  }
+            { "Dl1DiagDgbx01A_Fcup01"}
+            { "Dl1DiagDgbx02A_Fcup01"}
+            { "Dl1DiagDgbx03A_Fcup01"}
+            { "DlDiagDgbx01A_Fcup01"}
+            { "DlDiagDgbx03A_Fcup01"}
+} 

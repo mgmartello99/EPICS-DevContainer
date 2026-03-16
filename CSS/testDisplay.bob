@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>LRMS</name>
+  <macros>
+    <sys>Dl</sys>
+  </macros>
+  <width>1900</width>
+  <height>868</height>
+  <background_color>
+    <color red="240" green="240" blue="240">
+    </color>
+  </background_color>
+  <actions>
+  </actions>
+  <grid_step_x>5</grid_step_x>
+  <grid_step_y>5</grid_step_y>
+  <widget type="bool_button" version="2.0.0">
+    <name>Boolean Button</name>
+    <pv_name>StartProcess</pv_name>
+    <x>125</x>
+    <y>65</y>
+    <width>225</width>
+    <height>90</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label</name>
+    <text>Integrator</text>
+    <x>125</x>
+    <y>215</y>
+    <width>225</width>
+    <height>35</height>
+    <font>
+      <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <border_width>1</border_width>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_1</name>
+    <text>Current FC</text>
+    <x>420</x>
+    <y>215</y>
+    <width>225</width>
+    <height>35</height>
+    <font>
+      <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <border_width>1</border_width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_1</name>
+    <pv_name>Dl1DiagDgbx03A_Fcup01:CurrAb</pv_name>
+    <x>420</x>
+    <y>260</y>
+    <width>225</width>
+    <height>55</height>
+    <font>
+      <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_2</name>
+    <pv_name>Integrator:FC</pv_name>
+    <x>135</x>
+    <y>440</y>
+    <width>225</width>
+    <height>55</height>
+    <font>
+      <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <format>2</format>
+    <precision>5</precision>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>Reset</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>Reset</pv_name>
+    <text>Reset</text>
+    <x>430</x>
+    <y>65</y>
+    <width>200</width>
+    <height>90</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="stripchart" version="2.1.0">
+    <name>Strip Chart</name>
+    <x>135</x>
+    <y>510</y>
+    <width>510</width>
+    <height>325</height>
+    <show_toolbar>false</show_toolbar>
+    <y_axes>
+      <y_axis>
+        <title>Y</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>0.0</minimum>
+        <maximum>100.0</maximum>
+        <show_grid>false</show_grid>
+        <visible>true</visible>
+        <color>
+          <color name="Text" red="0" green="0" blue="0">
+          </color>
+        </color>
+      </y_axis>
+    </y_axes>
+    <traces>
+      <trace>
+        <name>$(traces[0].y_pv)</name>
+        <y_pv>Integrator:FC</y_pv>
+        <axis>0</axis>
+        <trace_type>2</trace_type>
+        <color>
+          <color red="0" green="0" blue="255">
+          </color>
+        </color>
+        <line_width>2</line_width>
+        <point_type>0</point_type>
+        <point_size>10</point_size>
+        <visible>true</visible>
+      </trace>
+    </traces>
+  </widget>
+  <widget type="thumbwheel" version="2.0.0">
+    <name>Thumbwheel</name>
+    <pv_name>Offset</pv_name>
+    <x>740</x>
+    <y>410</y>
+    <width>340</width>
+  </widget>
+  <widget type="thumbwheel" version="2.0.0">
+    <name>Thumbwheel_1</name>
+    <pv_name>Dl1BeamMdip01A_Hcps01:CurSt</pv_name>
+    <x>1115</x>
+    <y>280</y>
+    <width>340</width>
+  </widget>
+  <widget type="thumbwheel" version="2.0.0">
+    <name>Thumbwheel_2</name>
+    <pv_name>DlBeamMdip01A_Hcps01:CurSt</pv_name>
+    <x>1135</x>
+    <y>550</y>
+    <width>340</width>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_2</name>
+    <text>DL1</text>
+    <x>1115</x>
+    <y>215</y>
+    <width>310</width>
+    <height>65</height>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_3</name>
+    <text>DL</text>
+    <x>1115</x>
+    <y>485</y>
+    <width>310</width>
+    <height>65</height>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_1</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+1</text>
+    <x>890</x>
+    <y>595</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_2</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>10</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+10</text>
+    <x>820</x>
+    <y>595</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_3</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>100</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+100</text>
+    <x>750</x>
+    <y>595</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_4</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>-1</text>
+    <x>890</x>
+    <y>645</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_5</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-10</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>-10</text>
+    <x>820</x>
+    <y>645</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_6</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-100</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>-100</text>
+    <x>750</x>
+    <y>645</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_7</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>0.1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+0.1</text>
+    <x>980</x>
+    <y>595</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_8</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>0.01</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+0.01</text>
+    <x>1050</x>
+    <y>595</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_9</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-0.01</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>-0.01</text>
+    <x>1050</x>
+    <y>645</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_10</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-0.1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>-0.1</text>
+    <x>980</x>
+    <y>645</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_3</name>
+    <pv_name>=Integrator:FC/1.62E-19</pv_name>
+    <x>405</x>
+    <y>440</y>
+    <width>225</width>
+    <height>55</height>
+    <font>
+      <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <format>2</format>
+    <precision>5</precision>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_4</name>
+    <pv_name>Elapsed-Time</pv_name>
+    <x>405</x>
+    <y>350</y>
+    <width>225</width>
+    <height>50</height>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_11</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>890</x>
+    <y>735</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_12</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>10</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>820</x>
+    <y>735</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_13</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>100</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>750</x>
+    <y>735</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_14</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>890</x>
+    <y>785</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_15</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-10</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>820</x>
+    <y>785</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_16</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-100</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>750</x>
+    <y>785</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_17</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>0.1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>980</x>
+    <y>735</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_18</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>0.01</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>1050</x>
+    <y>735</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_19</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-0.01</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>1050</x>
+    <y>785</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_20</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>-0.1</value>
+      </action>
+    </actions>
+    <pv_name>Offset</pv_name>
+    <text>+</text>
+    <x>980</x>
+    <y>785</y>
+    <width>70</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+</display>

@@ -1,0 +1,207 @@
+##-------------------------------------------
+## Coefficienti impostabili dall'utente
+##-------------------------------------------
+record(ao, "Kp") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Gain Kp")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "Ki") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Gain Ki")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Kd") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Gain Kd")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "Lim_Sup") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Limite Superiore")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Lim_Inf") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Limite Inferiore")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+##-------------------------------------------
+## Errori
+##-------------------------------------------
+record(ao, "Error(n)") {
+    field(SCAN, "Passive")
+    field(DESC, "Error attuale")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Error(n-1)") {
+    field(SCAN, "Passive")
+    field(DESC, "Errore precedente")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Integral") {
+    field(SCAN, "Passive")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Derivate") {
+    field(SCAN, "Passive")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+##-------------------------------------------
+## Misura e SetPoint
+##-------------------------------------------
+record(ao, "SetPoint") {
+    #field(SCAN, "1 second")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+##  
+##  #record(ai, "Misura") {
+##  #    field(DESC, "description")
+##  #    field(DTYP, "Soft Channel")
+##  #    field(SCAN, "1 second")
+##  #    field(PINI, "YES")
+##  #}
+##  
+
+record(calcout, "Misura-calcout") {
+    field(SCAN, "1 second")
+    field(DESC, "description")
+    field(CALC, "A")
+    field(INPA, "Dl1SourIonz01A_Hcps02:Imon")
+    field(OUT,  "Misura PP")
+}
+record(ai, "Misura") {
+    field(DESC, "description")
+    field(DTYP, "Soft Channel")
+    field(SCAN, "Passive")
+    field(PINI, "YES")
+}
+
+record(ao, "Comando") {
+    field(SCAN, "Passive")
+    field(DESC, "Comando uscita PID")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+##-------------------------------------------
+## Enable - Reset
+##-------------------------------------------
+record(bo, "Enable_PID") {
+    field(DESC, "Enable/Disable PID")
+    field(ZNAM, "Disabled")
+    field(ONAM, "Enabled")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(bo, "Reset_PID") {
+    field(DESC, "Enable/Disable PID")
+    field(ZNAM, "Idle")
+    field(ONAM, "Reset")
+    field(HIGH, "1")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+##-------------------------------------------
+## Parte di calcolo
+##-------------------------------------------
+record(calcout, "Error-calc") {
+    field(SCAN, "1 second")
+    field(CALC, "B-A")
+    field(INPA, "Misura")
+    field(INPB, "SetPoint")
+    field(OUT, "Error(n) PP")
+    field(FLNK, "Integral-calc")
+}
+
+record(calcout, "Integral-calc") {
+    field(SCAN, "Passive")
+    #field(CALC, "H==1 ? 0 : G==1 && H!=1 ? (ABS(C)>=D  ? A : A+(B*1)) : VAL")
+    field(CALC, "H==1 ? 0 : G==1 && H!=1 ? (D>=E && B>0 ? A : (D<=F && B<0 ? A : A+(B*1)) : VAL)") 
+    field(INPA, "Integral")
+    field(INPB, "Error(n)")
+    field(INPC, "Output-calc")
+    field(INPD, "Comando")
+
+    field(INPE, "Lim_Sup")
+    field(INPF, "Lim_Inf")
+
+    field(INPG, "Enable_PID")
+    field(INPH, "Reset_PID")
+    field(OUT,  "Integral PP")
+    field(FLNK, "Derivate-calc")
+}
+
+record(calcout, "Derivate-calc") {
+    field(SCAN, "Passive")
+    field(CALC, "(A-B)/1")
+    field(INPA, "Error(n)")
+    field(INPB, "Error(n-1)")
+    field(OUT, "Derivate PP")
+    field(FLNK, "Output-calc")
+}
+
+
+#record(calcout, "Output-calc") {
+#    field(SCAN, "Passive")
+#    field(CALC, "(A*C)+(B*D)+(C*F)")
+#    field(INPA, "Error-calc CPP")
+#    field(INPB, "Integral-calc CPP")
+#    field(INPC, "Derivate-calc CPP")
+#    field(INPD, "Kp CPP")
+#    field(INPE, "Ki CPP")
+#    field(INPF, "Kd CPP")
+#    field(OUT,  "Comando PP")
+#    field(FLNK, "Error(n-1)-calc")
+#}
+
+record(calc, "Output-calc") {
+    field(SCAN, "Passive")
+    field(CALC, "H==1 ? VAL : G==1 && H!=1 ? ((A*D)+(B*E)+(C*F)) : VAL")
+    field(INPA, "Error-calc")
+    field(INPB, "Integral-calc")
+    field(INPC, "Derivate-calc")
+    field(INPD, "Kp")
+    field(INPE, "Ki")
+    field(INPF, "Kd")
+    field(INPG, "Enable_PID")
+    field(INPH, "Reset_PID")
+    field(FLNK, "Saturation-calc")
+}
+
+record(calcout, "Saturation-calc") {
+    field(SCAN, "Passive")
+    field(CALC, "H==1 ? VAL : G==1 && H!=1 ? (A>B) ? B : (A<C ? C : A) : VAL")
+    field(INPA, "Output-calc")
+    field(INPB, "Lim_Sup")
+    field(INPC, "Lim_Inf")
+    field(INPG, "Enable_PID")
+    field(INPH, "Reset_PID")
+    field(OUT,  "Comando PP")
+    field(FLNK, "Error(n-1)-calc")
+}
+
+record(calcout, "Error(n-1)-calc") {
+    field(SCAN, "Passive")
+    field(CALC, "H==1 ? 0 : G==1 && H!=1 ? A : VAL")
+    field(INPA, "Error(n)")
+    field(INPG, "Enable_PID")
+    field(INPH, "Reset_PID")
+    field(OUT,  "Error(n-1) PP")
+}

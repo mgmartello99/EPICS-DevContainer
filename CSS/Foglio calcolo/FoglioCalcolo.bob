@@ -1,0 +1,940 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>Foglio calcolo</name>
+  <width>1200</width>
+  <height>700</height>
+  <background_color>
+    <color red="143" green="143" blue="143">
+    </color>
+  </background_color>
+  <actions>
+  </actions>
+  <grid_step_x>5</grid_step_x>
+  <grid_step_y>5</grid_step_y>
+  <widget type="rectangle" version="2.0.0">
+    <name>Rectangle_3</name>
+    <x>19</x>
+    <y>31</y>
+    <width>480</width>
+    <height>126</height>
+    <line_color>
+      <color name="Header_Background" red="77" green="77" blue="77">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="210" green="210" blue="210" alpha="45">
+      </color>
+    </background_color>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Rectangle_2</name>
+    <x>781</x>
+    <y>171</y>
+    <width>360</width>
+    <height>500</height>
+    <line_color>
+      <color name="MAJOR" red="255" green="0" blue="0">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="255" green="128" blue="0" alpha="45">
+      </color>
+    </background_color>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Rectangle_1</name>
+    <x>399</x>
+    <y>171</y>
+    <width>360</width>
+    <height>500</height>
+    <line_color>
+      <color name="Off" red="60" green="100" blue="60">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="0" green="255" blue="0" alpha="45">
+      </color>
+    </background_color>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Rectangle</name>
+    <x>19</x>
+    <y>171</y>
+    <width>360</width>
+    <height>500</height>
+    <background_color>
+      <color red="30" green="144" blue="255" alpha="45">
+      </color>
+    </background_color>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Set Mass</name>
+    <macros>
+      <PREFIX>Mass</PREFIX>
+    </macros>
+    <x>34</x>
+    <y>181</y>
+    <width>331</width>
+    <height>238</height>
+    <background_color>
+      <color red="30" green="144" blue="255">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label_19</name>
+      <text>Mass selection</text>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_14</name>
+      <pv_name>$(PREFIX):MSel</pv_name>
+      <x>150</x>
+      <width>145</width>
+      <format>0</format>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <maximum>500.0</maximum>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Update_15</name>
+      <pv_name>$(PREFIX):MSelKg</pv_name>
+      <x>150</x>
+      <y>30</y>
+      <width>145</width>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <format>2</format>
+      <precision>3</precision>
+      <wrap_words>true</wrap_words>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_16</name>
+      <pv_name>$(PREFIX):FCorr</pv_name>
+      <x>150</x>
+      <y>60</y>
+      <width>145</width>
+      <format>0</format>
+      <precision>1</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_21</name>
+      <text>Correction factor</text>
+      <y>60</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_17</name>
+      <pv_name>$(PREFIX):Bm</pv_name>
+      <x>150</x>
+      <y>90</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_22</name>
+      <text>Magnetic Field</text>
+      <y>90</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_23</name>
+      <text>Magnetic Field (2)</text>
+      <y>120</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_18</name>
+      <pv_name>$(PREFIX):Bcurva</pv_name>
+      <x>150</x>
+      <y>120</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_19</name>
+      <pv_name>$(PREFIX):I1</pv_name>
+      <x>150</x>
+      <y>150</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_24</name>
+      <text>Current 1</text>
+      <y>150</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_25</name>
+      <text>Current 2</text>
+      <y>180</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_20</name>
+      <pv_name>$(PREFIX):I2</pv_name>
+      <x>150</x>
+      <y>180</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Set Current</name>
+    <macros>
+      <PREFIX>Curr</PREFIX>
+    </macros>
+    <x>408</x>
+    <y>181</y>
+    <width>340</width>
+    <height>208</height>
+    <background_color>
+      <color red="0" green="255" blue="0">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label_20</name>
+      <text>Current selection</text>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_23</name>
+      <pv_name>$(PREFIX):ISel</pv_name>
+      <x>150</x>
+      <width>145</width>
+      <format>0</format>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <maximum>1000.0</maximum>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_25</name>
+      <pv_name>$(PREFIX):FCorr</pv_name>
+      <x>150</x>
+      <y>30</y>
+      <width>145</width>
+      <format>0</format>
+      <precision>2</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_26</name>
+      <text>Correction factor</text>
+      <y>30</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_28</name>
+      <text>Magnetic field (Up)</text>
+      <y>60</y>
+      <width>135</width>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="12.0">
+        </font>
+      </font>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_27</name>
+      <pv_name>$(PREFIX):Bm1</pv_name>
+      <x>150</x>
+      <y>60</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_28</name>
+      <pv_name>$(PREFIX):m1</pv_name>
+      <x>150</x>
+      <y>120</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_29</name>
+      <text>Mass (Up)</text>
+      <y>120</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_30</name>
+      <text>Mass (Down)</text>
+      <y>150</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_29</name>
+      <pv_name>$(PREFIX):m2</pv_name>
+      <x>150</x>
+      <y>150</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_31</name>
+      <text>Magnetic field (Down)</text>
+      <y>90</y>
+      <width>135</width>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="12.0">
+        </font>
+      </font>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_32</name>
+      <pv_name>$(PREFIX):Bm2</pv_name>
+      <x>150</x>
+      <y>90</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Set Magn. Field</name>
+    <macros>
+      <PREFIX>Magn</PREFIX>
+    </macros>
+    <x>794</x>
+    <y>181</y>
+    <width>340</width>
+    <height>178</height>
+    <background_color>
+      <color red="255" green="128" blue="0">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label_32</name>
+      <text>Magnetic Field Selection</text>
+      <width>135</width>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="12.0">
+        </font>
+      </font>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_33</name>
+      <pv_name>$(PREFIX):BSel</pv_name>
+      <x>150</x>
+      <width>145</width>
+      <format>0</format>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <maximum>1000.0</maximum>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_34</name>
+      <pv_name>$(PREFIX):FCorr</pv_name>
+      <x>150</x>
+      <y>30</y>
+      <width>145</width>
+      <format>0</format>
+      <precision>2</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_33</name>
+      <text>Correction Factor</text>
+      <y>30</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_34</name>
+      <text>Mass</text>
+      <y>60</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_35</name>
+      <pv_name>$(PREFIX):m</pv_name>
+      <x>150</x>
+      <y>60</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_36</name>
+      <pv_name>$(PREFIX):I1</pv_name>
+      <x>150</x>
+      <y>90</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_35</name>
+      <text>Current 1</text>
+      <y>90</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_36</name>
+      <text>Current 2</text>
+      <y>120</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_37</name>
+      <pv_name>$(PREFIX):I2</pv_name>
+      <x>150</x>
+      <y>120</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>User parameter</name>
+    <macros>
+      <PREFIX>User</PREFIX>
+    </macros>
+    <x>26</x>
+    <y>38</y>
+    <width>263</width>
+    <height>115</height>
+    <background_color>
+      <color red="143" green="143" blue="143">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Update_11</name>
+      <pv_name>$(PREFIX):f</pv_name>
+      <x>78</x>
+      <width>145</width>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <precision>2</precision>
+      <wrap_words>true</wrap_words>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_16</name>
+      <text>f</text>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Update_12</name>
+      <pv_name>$(PREFIX):Ve</pv_name>
+      <x>78</x>
+      <y>30</y>
+      <width>145</width>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <precision>1</precision>
+      <wrap_words>true</wrap_words>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_17</name>
+      <text>Ve</text>
+      <y>30</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Update_13</name>
+      <pv_name>$(PREFIX):Vp</pv_name>
+      <x>78</x>
+      <y>60</y>
+      <width>145</width>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <precision>1</precision>
+      <wrap_words>true</wrap_words>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_18</name>
+      <text>Vp</text>
+      <y>60</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <macros>
+      <PREFIX>Mass</PREFIX>
+    </macros>
+    <x>62</x>
+    <y>419</y>
+    <width>263</width>
+    <height>241</height>
+    <background_color>
+      <color red="143" green="143" blue="143">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label_37</name>
+      <text>dm</text>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_24</name>
+      <pv_name>$(PREFIX):dm1</pv_name>
+      <x>78</x>
+      <width>145</width>
+      <format>0</format>
+      <precision>5</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_30</name>
+      <pv_name>$(PREFIX):s</pv_name>
+      <x>78</x>
+      <y>35</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_38</name>
+      <text>s</text>
+      <y>35</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_39</name>
+      <text>dI</text>
+      <y>70</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_31</name>
+      <pv_name>$(PREFIX):dI</pv_name>
+      <x>78</x>
+      <y>70</y>
+      <width>145</width>
+      <format>0</format>
+      <precision>4</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_40</name>
+      <text>dm</text>
+      <y>105</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Update_38</name>
+      <pv_name>$(PREFIX):dm2</pv_name>
+      <x>78</x>
+      <y>105</y>
+      <width>145</width>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <precision>1</precision>
+      <wrap_words>true</wrap_words>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_41</name>
+      <text>s</text>
+      <y>145</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_39</name>
+      <pv_name>$(PREFIX):s2</pv_name>
+      <x>78</x>
+      <y>145</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_40</name>
+      <pv_name>$(PREFIX):inc1</pv_name>
+      <x>78</x>
+      <y>180</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_42</name>
+      <text>inc1</text>
+      <y>180</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <macros>
+      <PREFIX>Curr</PREFIX>
+    </macros>
+    <x>447</x>
+    <y>419</y>
+    <width>255</width>
+    <height>241</height>
+    <background_color>
+      <color red="143" green="143" blue="143">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label_43</name>
+      <text>dm</text>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_41</name>
+      <pv_name>$(PREFIX):dm1</pv_name>
+      <x>75</x>
+      <width>145</width>
+      <format>0</format>
+      <precision>2</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_42</name>
+      <pv_name>$(PREFIX):s</pv_name>
+      <x>75</x>
+      <y>35</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_44</name>
+      <text>s</text>
+      <y>35</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_45</name>
+      <text>dI</text>
+      <y>70</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_43</name>
+      <pv_name>$(PREFIX):dI</pv_name>
+      <x>75</x>
+      <y>70</y>
+      <width>145</width>
+      <format>0</format>
+      <precision>4</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_46</name>
+      <text>dm</text>
+      <y>105</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Update_44</name>
+      <pv_name>$(PREFIX):dm2</pv_name>
+      <x>75</x>
+      <y>105</y>
+      <width>145</width>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <precision>1</precision>
+      <wrap_words>true</wrap_words>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_47</name>
+      <text>s</text>
+      <y>145</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_45</name>
+      <pv_name>$(PREFIX):s2</pv_name>
+      <x>75</x>
+      <y>145</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_46</name>
+      <pv_name>$(PREFIX):inc1</pv_name>
+      <x>75</x>
+      <y>180</y>
+      <width>145</width>
+      <precision>5</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_48</name>
+      <text>inc1</text>
+      <y>180</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <macros>
+      <PREFIX>Magn</PREFIX>
+    </macros>
+    <x>831</x>
+    <y>419</y>
+    <width>265</width>
+    <height>241</height>
+    <background_color>
+      <color red="143" green="143" blue="143">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label_49</name>
+      <text>dm</text>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_47</name>
+      <pv_name>$(PREFIX):dm1</pv_name>
+      <x>76</x>
+      <width>145</width>
+      <format>0</format>
+      <precision>2</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_48</name>
+      <pv_name>$(PREFIX):s</pv_name>
+      <x>76</x>
+      <y>35</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_50</name>
+      <text>s</text>
+      <y>35</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_51</name>
+      <text>dI</text>
+      <y>70</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="spinner" version="2.0.0">
+      <name>Text Update_49</name>
+      <pv_name>$(PREFIX):dI</pv_name>
+      <x>76</x>
+      <y>70</y>
+      <width>145</width>
+      <format>0</format>
+      <precision>4</precision>
+      <show_units>true</show_units>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+      <increment>0.1</increment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_52</name>
+      <text>dm</text>
+      <y>105</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Update_50</name>
+      <pv_name>$(PREFIX):dm2</pv_name>
+      <x>76</x>
+      <y>105</y>
+      <width>145</width>
+      <background_color>
+        <color name="Read_Background" red="240" green="240" blue="240">
+        </color>
+      </background_color>
+      <precision>1</precision>
+      <wrap_words>true</wrap_words>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_53</name>
+      <text>s</text>
+      <y>145</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_51</name>
+      <pv_name>$(PREFIX):s2</pv_name>
+      <x>76</x>
+      <y>145</y>
+      <width>145</width>
+      <precision>1</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_52</name>
+      <pv_name>$(PREFIX):inc1</pv_name>
+      <x>76</x>
+      <y>180</y>
+      <width>145</width>
+      <precision>2</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_54</name>
+      <text>inc1</text>
+      <y>180</y>
+      <width>65</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Parameters</name>
+    <actions>
+      <action type="open_display">
+        <description>Open Display</description>
+        <file>Parametri.bob</file>
+        <target>window</target>
+      </action>
+    </actions>
+    <text>See other parameters</text>
+    <x>290</x>
+    <y>45</y>
+    <width>193</width>
+    <height>100</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+</display>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Saved on 2026-03-02 14:41:14 by massimomartello-->
+<display version="2.0.0">
+  <name>Parametri</name>
+  <width>1200</width>
+  <background_color>
+    <color red="143" green="143" blue="143">
+    </color>
+  </background_color>
+  <actions>
+  </actions>
+  <grid_color>
+    <color red="143" green="143" blue="143">
+    </color>
+  </grid_color>
+  <grid_step_x>5</grid_step_x>
+  <grid_step_y>5</grid_step_y>
+  <widget type="group" version="3.0.0">
+    <name>Phy parameters</name>
+    <macros>
+      <PREFIX>Phy</PREFIX>
+    </macros>
+    <x>12</x>
+    <y>47</y>
+    <width>331</width>
+    <height>103</height>
+    <background_color>
+      <color red="143" green="143" blue="143">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update</name>
+      <pv_name>$(PREFIX):Charge</pv_name>
+      <x>150</x>
+      <y>7</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Carica Fondamentale</text>
+      <y>7</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_1</name>
+      <pv_name>$(PREFIX):Uma</pv_name>
+      <x>150</x>
+      <y>42</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_1</name>
+      <text>u.m.a.</text>
+      <y>42</y>
+      <width>135</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Hardware parameters</name>
+    <macros>
+      <PREFIX>Hrdw</PREFIX>
+    </macros>
+    <x>800</x>
+    <y>47</y>
+    <width>250</width>
+    <height>128</height>
+    <background_color>
+      <color red="143" green="143" blue="143">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_2</name>
+      <pv_name>$(PREFIX):dp</pv_name>
+      <x>66</x>
+      <y>8</y>
+      <width>145</width>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_2</name>
+      <text>dp</text>
+      <x>-1</x>
+      <y>8</y>
+      <width>58</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_3</name>
+      <pv_name>$(PREFIX):Ls</pv_name>
+      <x>66</x>
+      <y>38</y>
+      <width>145</width>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_3</name>
+      <text>Ls</text>
+      <x>-1</x>
+      <y>38</y>
+      <width>58</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_4</name>
+      <pv_name>$(PREFIX):LWF</pv_name>
+      <x>66</x>
+      <y>68</y>
+      <width>145</width>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_4</name>
+      <text>LWF</text>
+      <x>-1</x>
+      <y>68</y>
+      <width>58</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Math parameters</name>
+    <macros>
+      <PREFIX>Math</PREFIX>
+    </macros>
+    <x>363</x>
+    <y>47</y>
+    <width>416</width>
+    <height>151</height>
+    <background_color>
+      <color red="143" green="143" blue="143">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_5</name>
+      <pv_name>$(PREFIX):a0Up</pv_name>
+      <x>40</x>
+      <y>22</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_5</name>
+      <text>a0</text>
+      <y>22</y>
+      <width>36</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_6</name>
+      <pv_name>$(PREFIX):a1Up</pv_name>
+      <x>40</x>
+      <y>52</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_6</name>
+      <text>a1</text>
+      <y>52</y>
+      <width>36</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_7</name>
+      <pv_name>$(PREFIX):a2Up</pv_name>
+      <x>40</x>
+      <y>82</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_7</name>
+      <text>a2</text>
+      <y>82</y>
+      <width>36</width>
+      <horizontal_alignment>2</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_8</name>
+      <pv_name>$(PREFIX):a0Dw</pv_name>
+      <x>205</x>
+      <y>22</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_9</name>
+      <pv_name>$(PREFIX):a1Dw</pv_name>
+      <x>205</x>
+      <y>52</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_10</name>
+      <pv_name>$(PREFIX):a2Dw</pv_name>
+      <x>205</x>
+      <y>82</y>
+      <width>145</width>
+      <format>2</format>
+      <border_width>1</border_width>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_14</name>
+      <text>Up</text>
+      <x>40</x>
+      <width>145</width>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_15</name>
+      <text>Down</text>
+      <x>205</x>
+      <width>145</width>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="picture" version="2.0.0">
+    <name>Picture</name>
+    <file>../../script/grafico.png</file>
+    <x>30</x>
+    <y>223</y>
+    <width>448</width>
+    <height>335</height>
+  </widget>
+  <widget type="picture" version="2.0.0">
+    <name>Picture_1</name>
+    <file>../../script/Zoom.png</file>
+    <x>515</x>
+    <y>198</y>
+    <width>500</width>
+    <height>385</height>
+  </widget>
+</display>

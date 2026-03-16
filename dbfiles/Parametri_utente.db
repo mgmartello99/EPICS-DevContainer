@@ -1,0 +1,27 @@
+##-------------------------------------------
+## Parametri Impostabili dall'utente
+##-------------------------------------------
+
+record(ao, "$(PREFIX):f") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Fattore di correzione")
+    field(PREC, "3")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "$(PREFIX):Ve") {
+    info(To_be_saved, "VAL")
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "Volts")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "$(PREFIX):Vp") {
+    info(To_be_saved, "VAL")
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "Volts")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}

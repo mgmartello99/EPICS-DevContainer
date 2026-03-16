@@ -1,0 +1,130 @@
+#record(ao, "DlBeamMdip01A_Hcps01:GenCurSt") {
+#    field(DESC, "Currenst set for DL and DL1")
+#    field(DTYP, "Soft Channel")
+#    field(PREC, "3")
+#    field(EGU,  "A")
+#    field(DRVL, "-250")
+#    field(DRVH, "+250")
+#    field(HOPR, "250")
+#    field(LOPR, "-250")
+#}
+#
+#
+#record(calcout, "DlBeamMdip01A_Hcps01-GenCurSt") {
+#    field(CALC, "A")
+#    field(INPA, "DlBeamMdip01A_Hcps01:GenCurSt CPP")
+#    field(OUT,  "Dl1BeamMdip01A_Hcps01:CurSt PP")
+#}
+#
+#record(calcout, "Dl1BeamMdip01A_Hcps01-GenCurSt") {
+#    field(CALC, "A")
+#    field(INPA, "DlBeamMdip01A_Hcps01:GenCurSt CPP")
+#    field(OUT,  "DlBeamMdip01A_Hcps01:CurSt PP")
+#}
+
+record(bi, "StartProcess") {
+    field(DESC, "description")
+    field(DTYP, "Soft Channel")
+    field(ZNAM, "Idle")
+    field(ONAM, "Start")
+    field(SCAN, "1 second")
+    field(PINI, "YES")
+}
+
+record(ai, "FC_selected") {
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Total_Charge") {
+    field(DESC, "atomi")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Fc_current") {
+    field(EGU,  "nA")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(bo, "Reset") {
+    field(ZNAM, "Idle")
+    field(ONAM, "Reset")
+    field(HIGH, "1")
+    field(DTYP, "Soft Channel")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+#--------Integrator only PV---------------------
+record(calcout, "Integrator-FC") {
+    field(SCAN, ".2 second")
+    field(CALC, "D=1 ? 0 : C=1 && D!=1 ? (A+(B*0.2*1E-9)) : VAL ")
+    field(INPA, "Integrator:FC CPP")
+    field(INPB, "Dl1DiagDgbx03A_Fcup01:CurrAb CPP")
+    field(INPC, "StartProcess CPP")
+    field(INPD, "Reset CPP")
+    field(PINI, "YES")
+	field(DOPT, "Use CALC")
+	field(OUT, "Integrator:FC PP")
+}
+record(calcout, "ElapseTime-calcout") {
+    field(SCAN, "1 second")
+    field(CALC, "D=1 ? 0 : C=1 && D!=1 ? A+1 : VAL ")
+    field(INPA, "Elapsed-Time CPP")
+    field(INPC, "StartProcess CPP")
+    field(INPD, "Reset CPP")
+    field(OUT,  "Elapsed-Time PP")
+}
+
+record(ao, "Integrator:FC") {
+    field(EGU, "Coulomb")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "Elapsed-Time") {
+    field(EGU,  "seconds")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+#record(ao, "DL1-current") {
+#    field(PREC, "3")
+#    field(EGU,  "Volts")
+#    field(DTYP, "Soft Channel")
+#}
+#
+#record(ao, "DL-current") {
+#    field(PREC, "3")
+#    field(EGU,  "Volts")
+#    field(DTYP, "Soft Channel")
+#}
+
+
+#--------OK - to be implemented ------------------
+#record(ao, "Offset") {
+#    field(DESC, "Offest per le due correnti")
+#    field(PREC, "3")
+#    field(DTYP, "Soft Channel")
+#}
+#
+#record(calcout, "Offset-clr") {
+#    field(CALC, "0")
+#    field(INPA, "Dl1BeamMdip01A_Hcps01:CurSt CPP")
+#    field(INPB, "DlBeamMdip01A_Hcps01:CurSt CPP")
+#    field(OUT,  "Offset PP")
+#}
+#record(calcout, "CurrSet:DL") {
+#    field(CALC, "A+B")
+#    field(INPA, "DlBeamMdip01A_Hcps01:CurSt")
+#    field(INPB, "Offset CPP")
+#    field(OUT,  "DlBeamMdip01A_Hcps01:CurSt PP")
+#}
+#record(calcout, "CurrSet:DL1") {
+#    field(CALC, "A+B")
+#    field(INPA, "Dl1BeamMdip01A_Hcps01:CurSt")
+#    field(INPB, "Offset CPP")
+#    field(OUT,  "Dl1BeamMdip01A_Hcps01:CurSt PP")
+#}

@@ -1,0 +1,51 @@
+record(bi, "$(PREFIX):IntSt") {
+    field(DESC, "Integration Start")
+    field(DTYP, "Soft Channel")
+    field(ZNAM, "Idle")
+    field(ONAM, "Start")
+    field(SCAN, "1 second")
+    field(PINI, "YES")
+}
+
+record(bo, "$(PREFIX):IntRst") {
+    field(ZNAM, "Idle")
+    field(ONAM, "Reset")
+    field(HIGH, "1")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(calcout, "$(PREFIX)-Charge") {
+    field(SCAN, "1 second")
+    field(CALC, "D=1 ? 0 : C=1 && D!=1 ? (A+(B*1*1E-9)) : VAL ") #if scan 0.2 sec then --> ...B*0.2...
+    field(INPA, "$(PREFIX):Charge CPP")
+    #field(INPB, "Dl1DiagDgbx03A_Fcup01:CurrAb CPP")
+    field(INPB, "$(PREFIX):CurrAb CPP")
+    field(INPC, "$(PREFIX):IntSt CPP")
+    field(INPD, "$(PREFIX):IntRst CPP")
+    field(PINI, "YES")
+	field(DOPT, "Use CALC")
+	field(OUT, "$(PREFIX):Charge PP")
+}
+record(calcout, "$(PREFIX)-IntTime") {
+    field(SCAN, "1 second")
+    field(CALC, "D=1 ? 0 : C=1 && D!=1 ? A+1 : VAL ")
+    field(INPA, "$(PREFIX):IntTime CPP")
+    field(INPC, "$(PREFIX):IntSt CPP")
+    field(INPD, "$(PREFIX):IntRst CPP")
+    field(OUT,  "$(PREFIX):IntTime PP")
+}
+
+record(ao, "$(PREFIX):Charge") {
+    field(PREC, "3")
+    field(EGU, "Coulomb")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "$(PREFIX):IntTime") {
+    field(EGU,  "seconds")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
