@@ -1,5 +1,5 @@
 {
-    "name": "First DevContainer"
+    "name": "First DevContainer",
     "build": {
         "dockerfile": "Dockerfile"
     },
