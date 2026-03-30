@@ -1,0 +1,92 @@
+##-------------------------------------------
+## Costanti Fisiche
+##-------------------------------------------
+
+record(ao, "$(PREFIX):Charge") {
+    field(DESC, "Carica fondamentale")
+    field(PREC, "2")
+    field(EGU,  "Coulomb")
+    field(VAL,  "1.6E-19")
+    field(PINI, "YES")
+}
+record(ao, "$(PREFIX):Uma") {
+    field(DESC, "Unita' massa atomica")
+    field(PREC, "2")
+    field(EGU,  "Kg")
+    field(VAL,  "1.661E-27")
+    field(PINI, "YES")
+}
+
+##-------------------------------------------
+## Costanti dipendenti dall'hardware del Wien Filter
+##-------------------------------------------
+
+record(ao, "$(PREFIX2):dp") {
+    field(DESC, "Distanza piastre")
+    field(PREC, "2")
+    field(EGU,  "m")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0.05")
+}
+
+record(ao, "$(PREFIX2):Ls") {
+    field(DESC, "description")
+    field(PREC, "2")
+    field(EGU,  "m")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0.83")
+}
+record(ao, "$(PREFIX2):LWF") {
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "m")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0.874")
+}
+
+##-------------------------------------------
+## Costanti Matematiche:
+## Il campo magnetico e' calcolato con la formula B=a2*I^2+a1*I+a0, i coefficienti a0, a1, a2 
+## sono calcolati con una fit polinomiale dei dati di calibrazione della curva magnetica, 
+## per la salita e per la discesa della corrente sono state ottenute due curve di calibrazioni diverse, 
+## denominate "Up" e "Dw".
+##-------------------------------------------
+
+record(ao, "$(PREFIX3):a0Up") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-1.85370E-03")
+}
+record(ao, "$(PREFIX3):a1Up") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "3.68110E-03")
+}
+record(ao, "$(PREFIX3):a2Up") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-6.75340E-07")
+}
+
+
+record(ao, "$(PREFIX3):a0Dw") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-1.3481E-03")
+}
+record(ao, "$(PREFIX3):a1Dw") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "3.7054E-03")
+}
+record(ao, "$(PREFIX3):a2Dw") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-7.5053E-07")
+}

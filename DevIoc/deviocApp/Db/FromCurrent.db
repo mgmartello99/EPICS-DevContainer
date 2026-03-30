@@ -1,0 +1,196 @@
+##-------------------------------------------
+## Imposto la corrente
+##-------------------------------------------
+record(ao, "$(PREFIX):FCorr") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Fattore di correzione corrente")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "$(PREFIX):ISel") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Current selected")
+    field(PREC, "3")
+    field(EGU,  "A")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(calcout, "$(PREFIX)-Bm1") {
+    field(SCAN, "1 second")
+    field(DESC, "Campo magnetico 1")
+    field(CALC, "(D^2*C+B*D+A)/F*E")
+    field(INPA, "$(PREFIX_M):a0Up")
+    field(INPB, "$(PREFIX_M):a1Up")
+    field(INPC, "$(PREFIX_M):a2Up")
+    field(INPD, "$(PREFIX):ISel")
+    field(INPE, "$(PREFIX):FCorr")
+    field(INPF, "$(PREFIX_U):f")
+    field(OUT,  "$(PREFIX):Bm1 PP")
+}
+record(calcout, "$(PREFIX)-Bm2") {
+    field(SCAN, "1 second")
+    field(DESC, "Campo magnetico 2")
+    field(CALC, "(D^2*C+B*D+A)/F*E")
+    field(INPB, "$(PREFIX_M):a1Dw")
+    field(INPA, "$(PREFIX_M):a0Dw")
+    field(INPC, "$(PREFIX_M):a2Dw")
+    field(INPD, "$(PREFIX):ISel")
+    field(INPE, "$(PREFIX):FCorr")
+    field(INPF, "$(PREFIX_U):f")
+    field(OUT,  "$(PREFIX):Bm2 PP")
+}
+
+record(ao, "$(PREFIX):Bm1") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "3")
+    field(EGU,  "T")
+    field(DTYP, "Soft Channel")
+}
+record(ao, "$(PREFIX):Bm2") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "3")
+    field(EGU,  "T")
+    field(DTYP, "Soft Channel")
+}
+
+record(calcout, "$(PREFIX)-m1") {
+    field(SCAN, "1 second")
+    field(DESC, "massa 1")
+    field(CALC, "A*B*(F*D)^2*E^2/2/C^2/G")
+    field(INPA, "$(PREFIX_P):Charge")
+    field(INPB, "$(PREFIX_U):Ve")
+    field(INPC, "$(PREFIX_U):Vp")
+    field(INPD, "$(PREFIX_U):f")
+    field(INPE, "$(PREFIX_WF):dp")
+    field(INPF, "$(PREFIX):Bm1")
+    field(INPG, "$(PREFIX_P):Uma")
+    field(OUT,  "$(PREFIX):m1 PP")
+}
+record(calcout, "$(PREFIX)-m2") {
+    field(SCAN, "1 second")
+    field(DESC, "massa 2")
+    field(CALC, "A*B*(F*D)^2*E^2/2/C^2/G")
+    field(INPA, "$(PREFIX_P):Charge")
+    field(INPB, "$(PREFIX_U):Ve")
+    field(INPC, "$(PREFIX_U):Vp")
+    field(INPD, "$(PREFIX_U):f")
+    field(INPE, "$(PREFIX_WF):dp")
+    field(INPF, "$(PREFIX):Bm2")
+    field(INPG, "$(PREFIX_P):Uma")
+    field(OUT,  "$(PREFIX):m2 PP")
+}
+
+record(ao, "$(PREFIX):m1") {
+    field(SCAN, "Passive")
+    field(DESC, "massa 1")
+    field(PREC, "1")
+    field(EGU,  "u.m.a.")
+    field(DTYP, "Soft Channel")
+}
+record(ao, "$(PREFIX):m2") {
+    field(SCAN, "Passive")
+    field(DESC, "massa 2")
+    field(PREC, "1")
+    field(EGU,  "u.m.a.")
+    field(DTYP, "Soft Channel")
+}
+
+#------------------------
+record(ao, "$(PREFIX):dm1") {
+    info(To_be_saved, "VAL")
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "u.m.a.")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "$(PREFIX):dI") {
+    info(To_be_saved, "VAL")
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "Ampere")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(calcout, "$(PREFIX)-s") {
+    field(SCAN, "1 second")
+    field(DESC, "description")
+    field(CALC, "(A*(B + A/2)*D*F/(C*E*(G+H)))*1000")
+    field(INPA, "$(PREFIX_WF):LWF")
+    field(INPB, "$(PREFIX_WF):Ls")
+    field(INPC, "$(PREFIX_WF):dp")
+    field(INPD, "$(PREFIX_U):Vp")
+    field(INPE, "$(PREFIX_U):Ve")
+    field(INPF, "$(PREFIX):dm1")
+    field(INPG, "$(PREFIX):m1")
+    field(INPH, "$(PREFIX):m2")
+    field(OUT,  "$(PREFIX):s PP")
+}
+record(ao, "$(PREFIX):s") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "1")
+    field(EGU,  "mm")
+    field(DTYP, "Soft Channel")
+}
+
+record(calcout, "$(PREFIX)-dm2") {
+    field(SCAN, "1 second")
+    field(DESC, "description")
+    field(CALC, "(E+F)*A/B")
+    field(INPA, "$(PREFIX):dI")
+    field(INPB, "$(PREFIX):ISel")
+    field(INPE, "$(PREFIX):m1")
+    field(INPF, "$(PREFIX):m2")
+    field(OUT,  "$(PREFIX):dm2 PP")
+}
+record(ao, "$(PREFIX):dm2") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "1")
+    field(EGU,  "u.m.a.")
+    field(DTYP, "Soft Channel")
+}
+record(calcout, "$(PREFIX)-s2") {
+    field(SCAN, "1 second")
+    field(DESC, "description")
+    field(CALC, "(A*(B + A/2)*D*F/(C*E*2*G))*1000")
+    field(INPA, "$(PREFIX_WF):LWF")
+    field(INPB, "$(PREFIX_WF):Ls")
+    field(INPC, "$(PREFIX_WF):dp")
+    field(INPD, "$(PREFIX_U):Vp")
+    field(INPE, "$(PREFIX_U):Ve")
+    field(INPF, "$(PREFIX):dm2")
+    field(INPG, "$(PREFIX_MS):MSel")
+    field(OUT,  "$(PREFIX):s2 PP")
+}
+record(ao, "$(PREFIX):s2") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "1")
+    field(EGU,  "u.m.a.")
+    field(DTYP, "Soft Channel")
+}
+#-----------senza nome----------
+record(calcout, "$(PREFIX)-inc1") {
+    field(SCAN, "1 second")
+    field(DESC, "description")
+    field(CALC, "(A*D)/(B+C)")    
+    field(INPA, "$(PREFIX):dm1")
+    field(INPB, "$(PREFIX):m1")
+    field(INPC, "$(PREFIX):m2")
+    field(INPD, "$(PREFIX):ISel")
+    field(OUT,  "$(PREFIX):inc1 PP")
+}
+record(ao, "$(PREFIX):inc1") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "3")
+    field(EGU,  "A")
+    field(DTYP, "Soft Channel")
+}

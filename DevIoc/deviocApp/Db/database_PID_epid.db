@@ -1,0 +1,132 @@
+##-------------------------------------------
+## Signal IN/OUT
+##-------------------------------------------
+record(ao, "SetPoint") {
+field(DTYP, "Soft Channel")
+field(PINI, "YES")
+}
+
+record(ao, "Comando") {
+    field(SCAN, "Passive")
+    field(DESC, "Comando uscita PID")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ai, "Misura") {
+    field(DESC, "description")
+    field(DTYP, "Soft Channel")
+    field(SCAN, "1 second")
+    field(PINI, "YES")
+}
+
+##-------------------------------------------
+## Enable / Reset
+##-------------------------------------------
+
+record(bo, "Enable_PID") {
+    field(DESC, "Enable/Disable")
+    field(ZNAM, "PID diabled")
+    field(ONAM, "PID enabled")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(calcout, "Enable_PID-calc") {
+    field(CALC, "A")
+    field(INPA, "Enable_PID CPP")
+    field(OUT,  "EPID.FBON PP")
+}
+
+##-------------------------------------------
+## Coefficients ao->calcout->EPID
+##-------------------------------------------
+
+record(ao, "EPID-KP") {
+    info(To_be_saved, "VAL")
+    field(SCAN, "Passive")
+    field(DESC, "KP PID")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "EPID-KI") {
+    info(To_be_saved, "VAL")
+    field(SCAN, "Passive")
+    field(DESC, "KI PID")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "EPID-KD") {
+    info(To_be_saved, "VAL")
+    field(SCAN, "Passive")
+    field(DESC, "KD PID")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "EPID-DRVH") {
+    info(To_be_saved, "VAL")
+    field(SCAN, "Passive")
+    field(DESC, "Limite superiore Output")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(ao, "EPID-DRVL") {
+    info(To_be_saved, "VAL")
+    field(SCAN, "Passive")
+    field(DESC, "Limite inferiore Output")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(calcout, "EPID-KP-calc") {
+    field(CALC, "A")
+    field(INPA, "EPID-KP CPP")
+    field(OUT,  "EPID.KP PP")
+}
+
+record(calcout, "EPID-KI-calc") {
+    field(CALC, "A")
+    field(INPA, "EPID-KI CPP")
+    field(OUT,  "EPID.KI PP")
+}
+
+record(calcout, "EPID-KD-calc") {
+    field(CALC, "A")
+    field(INPA, "EPID-KD CPP")
+    field(OUT,  "EPID.KD PP")
+}
+
+record(calcout, "EPID-DRVH-calc") {
+    field(CALC, "A")
+    field(INPA, "EPID-DRVH CPP")
+    field(OUT,  "EPID.DRVH PP")
+}
+
+record(calcout, "EPID-DRVL-calc") {
+    field(CALC, "A")
+    field(INPA, "EPID-DRVL CPP")
+    field(OUT,  "EPID.DRVL PP")
+}
+
+
+##-------------------------------------------
+## Tuning EPID
+##-------------------------------------------
+
+record(epid, "EPID") {
+    field(SCAN, "1 second")     #ogni quanto calcolo del feedback viene eseguito (SetPoint-Misura)
+    field(MDT, "0.5")           #Tempo minimo fra un processo ed un altro
+    field(INP, "Misura")        #Variabile misurata
+    field(SMSL, "closed_loop")  #Setpoint Mode select.
+    field(STPL, "SetPoint")     #Variabile SetPoint
+    field(KP, "0")              #Guadagno Proporzionale
+    field(KI, "0")            #Guadagno Integrale
+    field(KD, "0")              #Guadagno Derivativo
+    field(DRVH, "0")         #Max Output
+    field(DRVL, "0")        #Min Output
+    field(OUTL, "Comando PP")   #Varibile su cui scrivere
+    field(FBON, "Off")          #Enable/disable
+}
+

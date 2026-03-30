@@ -1,0 +1,223 @@
+##-------------------------------------------
+## Costanti Fisiche
+##-------------------------------------------
+
+record(ao, "$(PREFIX):Charge") {
+    field(DESC, "Carica fondamentale")
+    field(PREC, "2")
+    field(EGU,  "Coulomb")
+    field(VAL,  "1.6E-19")
+    field(PINI, "YES")
+}
+record(ao, "$(PREFIX):Uma") {
+    field(DESC, "Unita' massa atomica")
+    field(PREC, "2")
+    field(EGU,  "Kg")
+    field(VAL,  "1.661E-27")
+    field(PINI, "YES")
+}
+
+##-------------------------------------------
+## Costanti Hardware
+##-------------------------------------------
+
+record(ao, "$(PREFIX):dp") {
+    field(DESC, "Distanza piastre")
+    field(PREC, "2")
+    field(EGU,  "m")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0.05")
+}
+record(ao, "$(PREFIX):Ls") {
+    field(DESC, "description")
+    field(PREC, "2")
+    field(EGU,  "m")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0.83")
+}
+record(ao, "$(PREFIX):LWF") {
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "m")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0.874")
+}
+
+##-------------------------------------------
+## Costanti Matematiche y=a_2*x^2+a_1*x+a_0
+##-------------------------------------------
+
+record(ao, "$(PREFIX):a0Up") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-1.85370E-03")
+}
+record(ao, "$(PREFIX):a1Up") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "3.68110E-03")
+}
+record(ao, "$(PREFIX):a2Up") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-6.75340E-07")
+}
+
+
+record(ao, "$(PREFIX):a0Dw") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-1.3481E-03")
+}
+record(ao, "$(PREFIX):a1Dw") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "3.7054E-03")
+}
+record(ao, "$(PREFIX):a2Dw") {
+    field(DESC, "description")
+    field(PREC, "4")
+    field(DTYP, "Soft Channel")
+    field(VAL, "-7.5053E-07")
+}
+##-------------------------------------------
+## Parameters
+##-------------------------------------------
+
+record(ao, "$(PREFIX):f") {
+    info(To_be_saved, "VAL")
+    field(DESC, "description")
+    field(PREC, "3")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "$(PREFIX):Ve") {
+    info(To_be_saved, "VAL")
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "Volts")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+record(ao, "$(PREFIX):Vp") {
+    info(To_be_saved, "VAL")
+    field(DESC, "description")
+    field(PREC, "3")
+    field(EGU,  "Volts")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+##-------------------------------------------
+## Imposto la massa
+##-------------------------------------------
+record(ao, "$(PREFIX):MSel") {
+    info(To_be_saved, "VAL")
+    field(DESC, "Mass selected in uma")
+    field(PREC, "1")
+    field(EGU,  "uma")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(calcout, "$(PREFIX)-MSel") {
+    field(SCAN, "1 second")
+    field(DESC, "Conversion uma to kg")
+    field(CALC, "A*B")
+    field(INPA, "$(PREFIX):MSel CPP")
+    field(INPB, "$(PREFIX):Uma")
+    field(OUT,  "$(PREFIX):MSelKg PP")
+}
+record(ao, "$(PREFIX):MSelKg") {
+    field(SCAN, "Passive")
+    field(DESC, "Mass selected in kg")
+    field(PREC, "3")
+    field(EGU,  "Kg")
+    field(DTYP, "Soft Channel")
+}
+record(ao, "$(PREFIX):fCorr") {
+    info(To_be_saved, "VAL")
+    field(DESC, "")
+    field(DTYP, "Soft Channel")
+    field(PINI, "YES")
+}
+
+record(calcout, "$(PREFIX)-Bm") {
+    field(SCAN, "1 second")
+    field(DESC, "Calcolo per calcolo del campo magnetico ")
+    field(CALC, "1/A*D/B*SQRT(E/F*2/C)")
+    field(INPA, "$(PREFIX):f")
+    field(INPB, "$(PREFIX):dp")
+    field(INPC, "$(PREFIX):Ve")
+    field(INPD, "$(PREFIX):Vp")
+    field(INPE, "$(PREFIX):MSelKg")
+    field(INPF, "$(PREFIX):Charge")
+    field(OUT,  "$(PREFIX):Bm PP")
+}
+record(ao, "$(PREFIX):Bm") {
+    field(SCAN, "1 second")
+    field(DESC, "Campo magnetico")
+    field(PREC, "3")
+    field(EGU,  "T")
+    field(DTYP, "Soft Channel")
+}
+
+record(calcout, "$(PREFIX)-Bcurva") {
+    field(DESC, "B curva")
+    field(CALC, "A*B")
+    field(INPA, "$(PREFIX):Bm CPP")
+    field(INPB, "$(PREFIX):f CPP")
+    field(OUT,  "$(PREFIX):Bcurva PP")
+}
+record(ao, "$(PREFIX):Bcurva") {
+    field(SCAN, "1 second")
+    field(DESC, "Campo magnetico")
+    field(PREC, "3")
+    field(EGU,  "T")
+    field(DTYP, "Soft Channel")
+}
+
+record(calcout, "$(PREFIX)-I1") {
+    field(DESC, "Corrente 1")
+    field(CALC, "((-C+SQRT(C^2-(4*D*(B-A))))/(2*D))")
+    field(INPA, "$(PREFIX):Bcurva CPP")
+    field(INPB, "$(PREFIX):a0Up")
+    field(INPC, "$(PREFIX):a1Up")
+    field(INPD, "$(PREFIX):a2Up")
+    field(OUT,  "$(PREFIX):I1 PP")
+}
+
+
+record(ao, "$(PREFIX):I1") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "3")
+    field(EGU,  "Ampere")
+    field(DTYP, "Soft Channel")
+}
+
+record(calcout, "$(PREFIX)-I2") {
+    field(DESC, "Corrente 2")
+    field(CALC, "((-C+SQRT(C^2-(4*D*(B-A))))/(2*D))")
+    field(INPA, "$(PREFIX):Bcurva CPP")
+    field(INPB, "$(PREFIX):a0Dw")
+    field(INPC, "$(PREFIX):a1Dw")
+    field(INPD, "$(PREFIX):a2Dw")
+    field(OUT,  "$(PREFIX):I2 PP")
+}
+record(ao, "$(PREFIX):I2") {
+    field(SCAN, "Passive")
+    field(DESC, "")
+    field(PREC, "3")
+    field(EGU,  "Ampere")
+    field(DTYP, "Soft Channel")
+}
+
+##-------------------------------------------
+## Parametri senza nome
+##-------------------------------------------
